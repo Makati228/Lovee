@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Моє вибачення ❤️</title>
+    <style>
+        /* ----- ГЛОБАЛЬНІ СТИЛІ ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+        }
+
+        /* --- КАРТКА --- */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 35px 28px;
+            max-width: 680px;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+        .card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        .heart-big {
+            font-size: 70px;
+            line-height: 1;
+            color: #ff4d6d;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            margin: 8px 0 6px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #2d2d2d;
+        }
+        h1 span {
+            color: #ff4d6d;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            margin-bottom: 12px;
+            color: #3d3d3d;
+        }
+
+        .message {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin: 15px 0 20px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            backdrop-filter: blur(5px);
+            color: #2d2d2d;
+        }
+        .message i {
+            display: block;
+            margin-top: 12px;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* --- КНОПКИ --- */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 18px 0 12px;
+        }
+        .btn {
+            background: linear-gradient(135deg, #ff4d6d, #ff6b8a);
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 14px 28px;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            flex: 1 1 auto;
+            min-width: 130px;
+        }
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 35px rgba(255, 77, 109, 0.5);
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            box-shadow: 0 10px 25px rgba(161, 140, 209, 0.3);
+        }
+        .btn-secondary:hover {
+            box-shadow: 0 16px 35px rgba(161, 140, 209, 0.5);
+        }
+
+        /* --- ПРИХОВАНЕ ПОВІДОМЛЕННЯ --- */
+        .hidden-message {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            font-size: 1.15rem;
+            color: #222;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            display: none;
+            animation: fadeSlide 0.6s ease;
+        }
+        .hidden-message.show {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hidden-message span {
+            color: #ff4d6d;
+            font-weight: 700;
+        }
+
+        /* --- ГАЛЕРЕЯ (одна кнопка) --- */
+        .gallery {
+            display: flex;
+            justify-content: center;
+            margin: 16px 0 10px;
+        }
+        .gallery-item {
+            width: 120px;
+            height: 120px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.6rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 3px solid rgba(255, 255, 255, 0.6);
+            user-select: none;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .gallery-item:hover {
+            transform: scale(1.1) rotate(-3deg);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+        .gallery-item span {
+            font-size: 0.7rem;
+            display: block;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3px 14px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        /* --- МОДАЛЬНЕ ВІКНО ДЛЯ ФОТО --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+            padding: 20px;
+        }
+        .modal.show {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            animation: zoomIn 0.5s ease;
+            object-fit: contain;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+            z-index: 10000;
+            transition: transform 0.3s;
+            background: rgba(0, 0, 0, 0.3);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            font-weight: 300;
+            user-select: none;
+        }
+        .modal-close:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: rgba(255, 0, 0, 0.3);
+        }
+
+        /* --- ПОЛОТНО ДЛЯ СЕРДЕЦЬ --- */
+        #hearts-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* --- СПОВІЩЕННЯ (тост) --- */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            z-index: 999;
+            backdrop-filter: blur(8px);
+            animation: fadeSlide 0.4s ease;
+            pointer-events: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            white-space: nowrap;
+        }
+
+        /* --- ПОВІДОМЛЕННЯ ПРО ПОМИЛКУ ФОТО --- */
+        .error-message {
+            color: #ff4d6d;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        .error-message.show {
+            display: block;
+        }
+
+        /* --- АДАПТИВ --- */
+        @media (max-width: 500px) {
+            .card { padding: 25px 16px; }
+            h1 { font-size: 1.8rem; }
+            .message { font-size: 1rem; padding: 14px; }
+            .btn { font-size: 0.9rem; padding: 12px 16px; min-width: 90px; }
+            .gallery-item { width: 100px; height: 100px; font-size: 3rem; }
+            .gallery-item span { font-size: 0.6rem; padding: 2px 10px; }
+            .modal-close { top: 20px; right: 20px; width: 50px; height: 50px; font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas для сердець -->
+    <canvas id="hearts-canvas"></canvas>
+
+    <!-- МОДАЛЬНЕ ВІКНО ДЛЯ ФОТО -->
+    <div class="modal" id="photoModal">
+        <div class="modal-close" id="modalClose">✕</div>
+        <img class="modal-content" id="modalImage" src="" alt="Наше фото" />
+    </div>
+
+    <!-- ГОЛОВНА КАРТКА -->
+    <div class="card" id="mainCard">
+        <div class="heart-big">❤️</div>
+        <h1>Поліночка <span></span> </h1>
+        <div class="subtitle">💕 для найкращої дівчини у світі 💕</div>
+
+        <div class="message">
+            Кохана, мені дуже шкода що я засмутив тебе
+            Ти  найважливіша людина в моєму житті,
+            і я зроблю все, щоб більше не повторювати своїх помилок.
+            <i>я тебе люблю</i>
+        </div>
+
+        <!-- ГАЛЕРЕЯ: тільки Закохані -->
+        <div class="gallery">
+            <div class="gallery-item" id="photoTrigger">
+                😍<span>Закохані</span>
+            </div>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="btn-group">
+            <button class="btn" id="surpriseBtn">💖 Покажи сюрприз</button>
+            <button class="btn btn-secondary" id="rainBtn">🌧️ Дощ із сердець</button>
+        </div>
+
+        <!-- Приховане повідомлення -->
+        <div class="hidden-message" id="hiddenMessage">
+            🌸 Я обіцяю бути уважнішим, турботливішим і завжди пам'ятати, що в тебе найкраще серце. <br />
+            <span>Ти моє щастя!</span> 💕
+        </div>
+
+        <!-- Повідомлення про помилку (якщо фото не завантажилось) -->
+        <div class="error-message" id="errorMessage">
+            ❌ Фото не знайдено. Переконайся, що файл photo.jpg лежить у папці з сайтом.
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  🔥 НАЛАШТУВАННЯ ФОТО 🔥
+        //  Зміни назву файлу на свою, наприклад: 'my-photo.jpg' або 'love.png'
+        // ============================================================
+        const PHOTO_FILENAME = 'EB407CED-F1A7-489C-A786-F417357AC134.jpg'; // ← СЮДИ ВСТАВ НАЗВУ СВОГО ФАЙЛУ
+
+        // ============================================================
+        //  1. СЮРПРИЗ (показ/приховування повідомлення)
+        // ============================================================
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const hiddenMsg = document.getElementById('hiddenMessage');
+
+        surpriseBtn.addEventListener('click', function() {
+            hiddenMsg.classList.toggle('show');
+            if (hiddenMsg.classList.contains('show')) {
+                surpriseBtn.textContent = '❤️ Я тебе люблю! ❤️';
+                surpriseBtn.style.background = 'linear-gradient(135deg, #a18cd1, #fbc2eb)';
+            } else {
+                surpriseBtn.textContent = '💖 Покажи сюрприз';
+                surpriseBtn.style.background = 'linear-gradient(135deg, #ff4d6d, #ff6b8a)';
+            }
+        });
+
+        // ============================================================
+        //  2. ДОЩ ІЗ СЕРДЕЦЬ
+        // ============================================================
+        const rainBtn = document.getElementById('rainBtn');
+        let rainActive = false;
+        let rainInterval = null;
+
+        rainBtn.addEventListener('click', function() {
+            rainActive = !rainActive;
+            if (rainActive) {
+                rainBtn.textContent = '☔ Зупинити дощ';
+                rainBtn.style.background = 'linear-gradient(135deg, #4facfe, #00f2fe)';
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => addHeartBurst(), i * 60);
+                }
+                rainInterval = setInterval(() => {
+                    for (let i = 0; i < 8; i++) addHeartBurst();
+                }, 500);
+            } else {
+                rainBtn.textContent = '🌧️ Дощ із сердець';
+                rainBtn.style.background = 'linear-gradient(135deg, #a18cd1, #fbc2eb)';
+                clearInterval(rainInterval);
+                rainInterval = null;
+            }
+        });
+
+        // ============================================================
+        //  3. ВІДКРИТТЯ ФОТО ПРИ КЛІКУ НА "ЗАКОХАНІ"
+        // ============================================================
+        const photoTrigger = document.getElementById('photoTrigger');
+        const modal = document.getElementById('photoModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalClose = document.getElementById('modalClose');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Формуємо шлях до фото (файл лежить у тій же папці)
+        const photoUrl = PHOTO_FILENAME;
+
+        // Перевіряємо, чи існує фото
+        function checkPhoto() {
+            const img = new Image();
+            img.onload = function() {
+                // Фото існує
+                errorMessage.classList.remove('show');
+            };
+            img.onerror = function() {
+                // Фото не знайдено
+                errorMessage.classList.add('show');
+            };
+            img.src = photoUrl;
+        }
+
+        // Перевіряємо при завантаженні
+        checkPhoto();
+
+        photoTrigger.addEventListener('click', function(e) {
+            e.stopPropagation();
+            
+            // Перевіряємо ще раз перед відкриттям
+            const img = new Image();
+            img.onload = function() {
+                // Фото існує - відкриваємо
+                modalImage.src = photoUrl;
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                errorMessage.classList.remove('show');
+                
+                // Спалах сердець
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(() => addHeartBurst(), i * 50);
+                }
+                showToast('💕 Наші найкращі моменти!');
+            };
+            img.onerror = function() {
+                // Фото не знайдено - показуємо помилку
+                errorMessage.classList.add('show');
+                showToast('❌ Фото не знайдено!');
+            };
+            img.src = photoUrl;
+        });
+
+        // Закриття модального вікна
+        function closeModal() {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ============================================================
+        //  4. CANVAS – СЕРЦЯ, ЩО ПАДАЮТЬ
+        // ============================================================
+        const canvas = document.getElementById('hearts-canvas');
+        const ctx = canvas.getContext('2d');
+        let w, h;
+        let hearts = [];
+
+        function resize() {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w;
+            canvas.height = h;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        class Heart {
+            constructor(x, y) {
+                this.x = x || Math.random() * w;
+                this.y = y || Math.random() * h - h;
+                this.size = Math.random() * 22 + 10;
+                this.speedY = Math.random() * 1.6 + 0.6;
+                this.speedX = (Math.random() - 0.5) * 1.2;
+                this.opacity = Math.random() * 0.5 + 0.3;
+                this.rotate = Math.random() * 360;
+                this.rotateSpeed = (Math.random() - 0.5) * 0.025;
+                this.char = ['❤️', '💕', '💖', '💗', '💝'][Math.floor(Math.random() * 5)];
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotate);
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.char, 0, 0);
+                ctx.restore();
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotate += this.rotateSpeed;
+                if (this.y > h + 60) {
+                    this.y = -60;
+                    this.x = Math.random() * w;
+                    this.size = Math.random() * 22 + 10;
+                    this.speedY = Math.random() * 1.6 + 0.6;
+                    this.opacity = Math.random() * 0.5 + 0.3;
+                }
+                if (this.x < -60) this.x = w + 60;
+                if (this.x > w + 60) this.x = -60;
+            }
+        }
+
+        function initHearts(count = 90) {
+            for (let i = 0; i < count; i++) hearts.push(new Heart());
+        }
+        initHearts(100);
+
+        function addHeartBurst(x, y) {
+            const hh = new Heart(x, y);
+            hh.speedY = Math.random() * 2.5 + 1.2;
+            hh.size = Math.random() * 28 + 12;
+            hearts.push(hh);
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, w, h);
+            hearts.forEach(heart => { heart.update(); heart.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Клік по картці – нові серця
+        document.getElementById('mainCard').addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON') return;
+            if (e.target.closest('.gallery-item')) return;
+            for (let i = 0; i < 6; i++) {
+                addHeartBurst(e.clientX || w / 2, e.clientY || h / 2);
+            }
+        });
+
+        // ============================================================
+        //  5. АВТОМАТИЧНЕ ПРИВІТАННЯ ПРИ ЗАВАНТАЖЕННІ
+        // ============================================================
+        function showToast(text) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = '📸 ' + text;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 1800);
+        }
+
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                hiddenMsg.classList.add('show');
+                surpriseBtn.textContent = '❤️ Я тебе люблю! ❤️';
+                surpriseBtn.style.background = 'linear-gradient(135deg, #a18cd1, #fbc2eb)';
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => addHeartBurst(), i * 80);
+                }
+                showToast('💕 Привіт, моя любов!');
+            }, 800);
+        });
+
+        console.log(`💖 Сайт вибачення завантажено! Очікується файл: ${PHOTO_FILENAME} у папці зі сторінкою`);
+    </script>
+</body>
+</html>
